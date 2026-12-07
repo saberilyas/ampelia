@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --color-night: #0b1530;
+  --color-night-2: #121f42;
+  --color-night-3: #1b2b57;
+  --color-volt: #facc15;
+  --color-volt-2: #eab308;
+  --color-cyan: #38bdf8;
+  --color-mint: #34d399;
+  --color-paper: #f5f7fb;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-night);
+  color: #e6ebf5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Circuit imprimé discret */
+.circuit {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(56,189,248,0.18) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.glow { box-shadow: 0 0 0 1px rgba(250,204,21,0.25), 0 20px 60px -20px rgba(250,204,21,0.35); }
+
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.flow { stroke-dasharray: 8 12; animation: flow 1.2s linear infinite; }
+
+input[type=range].volt { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: #1b2b57; }
+input[type=range].volt::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 999px; background: #facc15; border: 4px solid #0b1530; cursor: pointer; }
+input[type=range].volt::-moz-range-thumb { width: 16px; height: 16px; border-radius: 999px; background: #facc15; border: 4px solid #0b1530; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow { animation: none; }
+  html { scroll-behavior: auto; }
+}
